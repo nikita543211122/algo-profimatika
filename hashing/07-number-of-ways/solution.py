@@ -1,10 +1,6 @@
-import sys
-
-
 def solve() -> None:
-    tokens = iter(map(int, sys.stdin.buffer.read().split()))
-    n = next(tokens)
-    values = list(tokens)
+    n = int(input())
+    values = [int(value) for value in input().split()]
     total = sum(values)
 
     if n < 3 or total % 3 != 0:

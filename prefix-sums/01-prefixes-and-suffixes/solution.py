@@ -1,20 +1,15 @@
-import sys
-
-
 def solve() -> None:
-    data = iter(sys.stdin.buffer.read().split())
-    test_count = int(next(data))
+    test_count = int(input())
     answers = []
 
     for _ in range(test_count):
-        n = int(next(data))
-        q = int(next(data))
-        values = [int(next(data)) for _ in range(n)]
+        n, q = [int(value) for value in input().split()]
+        values = [int(value) for value in input().split()]
 
         pref = [0] * (n + 1)
         seen = set()
-        for i, value in enumerate(values, start=1):
-            seen.add(value)
+        for i in range(1, n + 1):
+            seen.add(values[i - 1])
             pref[i] = len(seen)
 
         suf = [0] * (n + 1)
@@ -24,11 +19,11 @@ def solve() -> None:
             suf[i] = len(seen)
 
         for _ in range(q):
-            query = next(data)
-            i = int(next(data))
-            answers.append(str(pref[i] if query == b"p" else suf[i]))
+            query, index = input().split()
+            i = int(index)
+            answers.append(str(pref[i] if query == "p" else suf[i]))
 
-    sys.stdout.write("\n".join(answers) + "\n")
+    print("\n".join(answers))
 
 
 if __name__ == "__main__":

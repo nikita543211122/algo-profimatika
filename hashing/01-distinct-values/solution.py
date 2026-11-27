@@ -1,14 +1,9 @@
-from itertools import islice
-import sys
-
-
 def solve() -> None:
-    tokens = iter(map(int, sys.stdin.buffer.read().split()))
-    tests = next(tokens)
+    tests = int(input())
     for _ in range(tests):
-        n = next(tokens)
-        values = sorted(set(islice(tokens, n)))
-        print(" ".join(map(str, values)))
+        input()  # Размер массива дан в отдельной строке.
+        values = {int(value) for value in input().split()}
+        print(*sorted(values))
 
 
 if __name__ == "__main__":
